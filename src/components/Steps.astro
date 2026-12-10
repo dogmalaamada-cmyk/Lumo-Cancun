@@ -1,0 +1,51 @@
+---
+import { steps, faqs } from '../data/site';
+---
+<section id="como-pedir" class="steps wrap">
+  <h2>Cómo pedir</h2>
+  <ol>
+    {steps.map((s, i) => (
+      <li>
+        <span class="n" aria-hidden="true">{i + 1}</span>
+        <h3>{s.t}</h3>
+        <p>{s.d}</p>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<section id="preguntas" class="faq wrap">
+  <h2>Preguntas</h2>
+  <div class="list">
+    {faqs.map((f, i) => (
+      <details open={i === 0}>
+        <summary>{f.q}</summary>
+        <p>{f.a}</p>
+      </details>
+    ))}
+  </div>
+</section>
+
+<style>
+  .steps { padding-block: clamp(72px, 10vw, 140px) 0; }
+  h2 { margin-bottom: 40px; }
+  ol { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px; }
+  li { border-top: 1.5px solid var(--ink); padding-top: 14px; }
+  .n { font-family: var(--display); font-weight: 800; font-size: var(--s-4); line-height: 1; display: block; }
+  li h3 { margin: 12px 0 6px; }
+  li p { font-size: var(--s-0); line-height: 1.5; color: var(--ink-2); }
+
+  .faq { padding-block: clamp(72px, 10vw, 140px); display: grid; grid-template-columns: 4fr 8fr; gap: 40px; }
+  .faq h2 { margin: 0; }
+  .list { max-width: 44em; border-top: 1.5px solid var(--ink); }
+  details { border-bottom: 1px solid var(--rule); }
+  summary { cursor: pointer; padding: 18px 40px 18px 0; font-weight: 700; list-style: none; position: relative; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ''; position: absolute; right: 4px; top: 50%; width: 12px; height: 12px; border-right: 1.5px solid; border-bottom: 1.5px solid; transform: translateY(-70%) rotate(45deg); transition: transform .2s; }
+  details[open] summary::after { transform: translateY(-30%) rotate(225deg); }
+  details p { padding-bottom: 20px; color: var(--ink-2); max-width: 38em; }
+
+  @media (max-width: 1000px) { ol { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 860px) { .faq { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { ol { grid-template-columns: 1fr; gap: 24px; } }
+</style>

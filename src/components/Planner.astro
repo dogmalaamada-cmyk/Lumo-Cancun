@@ -1,0 +1,252 @@
+---
+// Calculadora de lote: acomoda la pieza en un tablero de 130 × 90 cm (láser)
+// o en la cama de 33 × 32 cm (3D) y dice cuántos tableros o tandas lleva.
+import { contact } from '../data/site';
+---
+<div class="planner" data-wa={contact.whatsapp}>
+  <form class="controls" onsubmit="return false">
+    <div class="field">
+      <label for="p-piece">Pieza</label>
+      <select id="p-piece">
+        <option value="llavero">Llavero de acrílico, 6 × 3 cm</option>
+        <option value="posavasos">Posavasos de madera, 10 cm</option>
+        <option value="etiqueta">Etiqueta de cuero, 5 × 2.5 cm</option>
+        <option value="placa">Placa con logo, 20 × 10 cm</option>
+        <option value="mesa">Número de mesa, 15 × 20 cm</option>
+        <option value="llavero3d">Llavero impreso en 3D, 6 × 3 cm</option>
+        <option value="trofeo">Trofeo impreso en 3D, base de 8 cm</option>
+        <option value="otra">Otra medida</option>
+      </select>
+    </div>
+    <div class="field qty">
+      <label for="p-qty">Cantidad</label>
+      <input id="p-qty" type="number" inputmode="numeric" min="1" max="50000" value="300" />
+    </div>
+    <fieldset class="custom" hidden>
+      <legend class="sr">Medida propia</legend>
+      <div class="field"><label for="p-w">Ancho (cm)</label><input id="p-w" type="number" inputmode="decimal" min="1" step="0.5" value="8" /></div>
+      <div class="field"><label for="p-h">Alto (cm)</label><input id="p-h" type="number" inputmode="decimal" min="1" step="0.5" value="5" /></div>
+      <div class="field"><label for="p-proc">Proceso</label>
+        <select id="p-proc"><option value="laser">Corte láser</option><option value="3d">Impresión 3D</option></select>
+      </div>
+    </fieldset>
+  </form>
+
+  <figure class="board-fig">
+    <svg class="board" id="p-board" role="img" aria-labelledby="p-result"></svg>
+    <figcaption class="legend">
+      <span><i class="k-cut"></i>Corte</span>
+      <span><i class="k-eng"></i>Grabado</span>
+      <span id="p-bedname">Tablero de 130 × 90 cm</span>
+    </figcaption>
+  </figure>
+
+  <div class="out">
+    <p class="result" id="p-result" aria-live="polite"></p>
+    <div class="minis" id="p-minis" aria-hidden="true"></div>
+    <p class="note">Cálculo aproximado, con 4 mm entre piezas y 1 cm de margen. El acomodo final lo ajustamos al cotizar.</p>
+    <a class="btn" id="p-cta" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-9.9 17.3L.5 23.5l5.8-1.5A11.5 11.5 0 1 0 12 .5Zm0 21a9.5 9.5 0 0 1-4.8-1.3l-.3-.2-3.6.9 1-3.5-.2-.4A9.5 9.5 0 1 1 12 21.5Zm5.5-7.1c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1a7.8 7.8 0 0 1-3.9-3.6c-.2-.3 0-.5.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4l-.6-.3Z"/></svg>
+      <span id="p-cta-label">Cotizar este lote por WhatsApp</span>
+    </a>
+  </div>
+</div>
+
+<style>
+  .planner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px 0;
+  }
+  .controls { display: grid; grid-template-columns: minmax(0, 1fr) 9.5rem; gap: 14px; }
+  .custom { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 14px; grid-column: 1 / -1; border: 0; padding: 0; }
+  .custom[hidden] { display: none; }
+  .field { display: grid; gap: 6px; }
+  .field label { font-size: var(--s-0); font-weight: 500; }
+  .field select, .field input {
+    min-height: 48px; width: 100%;
+    padding: 0 14px; border: 1.5px solid var(--ink); border-radius: 4px; background: var(--paper);
+  }
+  .field select {
+    appearance: none; -webkit-appearance: none; padding-right: 40px;
+    background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 14px center / 12px 8px;
+  }
+  .qty input { font-variant-numeric: tabular-nums; font-weight: 700; font-size: var(--s-2); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  .board-fig { margin: 0; }
+  .board { width: 100%; height: auto; background: var(--birch); box-shadow: inset 0 0 0 1px var(--birch-2); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 10px; font-size: var(--s-0); color: var(--ink-2); }
+  .legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .legend #p-bedname { margin-left: auto; }
+  .legend i { width: 22px; height: 0; border-top: 1.5px solid; }
+  .k-cut { color: var(--cut); }
+  .k-eng { color: var(--engrave); }
+
+  .result { font-size: var(--s-2); line-height: 1.3; max-width: 26em; }
+  .result :global(b) { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .minis { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 14px; min-height: 0; }
+  .minis:empty { display: none; }
+  .minis :global(span) { display: block; height: 26px; background: var(--birch); box-shadow: inset 0 0 0 1px var(--birch-2); position: relative; overflow: hidden; }
+  .minis :global(span i) { position: absolute; inset: 0 auto 0 0; background: repeating-linear-gradient(90deg, transparent 0 3px, rgba(255,0,0,.55) 3px 4px); }
+  .minis :global(em) { font-style: normal; font-size: var(--s-0); color: var(--ink-2); margin-left: 4px; }
+  .note { font-size: var(--s-0); color: var(--ink-2); margin: 14px 0 20px; max-width: 34em; }
+
+  /* El único momento animado: el primer corte al cargar */
+  .board :global(.cutting .p) {
+    stroke-dasharray: 1; stroke-dashoffset: 1;
+    animation: cut 0.5s cubic-bezier(.6,0,.4,1) forwards;
+    animation-delay: var(--d, 0s);
+  }
+  @keyframes cut { to { stroke-dashoffset: 0; } }
+
+  @media (max-width: 560px) {
+    .controls { grid-template-columns: 1fr; }
+    .custom { grid-template-columns: 1fr 1fr; }
+    .custom .field:last-child { grid-column: 1 / -1; }
+    .legend #p-bedname { margin-left: 0; width: 100%; }
+  }
+</style>
+
+<script>
+  type Shape = 'tag' | 'circle' | 'rect';
+  type Proc = 'laser' | '3d';
+  type Piece = { w: number; h: number; shape: Shape; proc: Proc; plural: string; label: string };
+
+  const PIECES: Record<string, Piece> = {
+    llavero:   { w: 60,  h: 30,  shape: 'tag',    proc: 'laser', plural: 'llaveros de acrílico', label: 'de 6 × 3 cm' },
+    posavasos: { w: 100, h: 100, shape: 'circle', proc: 'laser', plural: 'posavasos de madera', label: 'de 10 cm' },
+    etiqueta:  { w: 50,  h: 25,  shape: 'tag',    proc: 'laser', plural: 'etiquetas de cuero', label: 'de 5 × 2.5 cm' },
+    placa:     { w: 200, h: 100, shape: 'rect',   proc: 'laser', plural: 'placas con logo', label: 'de 20 × 10 cm' },
+    mesa:      { w: 150, h: 200, shape: 'rect',   proc: 'laser', plural: 'números de mesa', label: 'de 15 × 20 cm' },
+    llavero3d: { w: 60,  h: 30,  shape: 'tag',    proc: '3d',    plural: 'llaveros impresos en 3D', label: 'de 6 × 3 cm' },
+    trofeo:    { w: 80,  h: 80,  shape: 'circle', proc: '3d',    plural: 'trofeos impresos en 3D', label: 'con base de 8 cm' },
+  };
+  const BEDS = {
+    laser: { W: 1300, H: 900, name: 'Tablero de 130 × 90 cm', per: 'tablero de 130 × 90 cm', one: 'tablero', many: 'tableros' },
+    '3d':  { W: 330,  H: 320, name: 'Cama de impresión de 33 × 32 cm', per: 'cama de impresión', one: 'tanda', many: 'tandas' },
+  } as const;
+  const GAP = 4, MARGIN = 10, NS = 'http://www.w3.org/2000/svg';
+
+  const root = document.querySelector<HTMLElement>('.planner')!;
+  const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+  const pieceSel = $<HTMLSelectElement>('#p-piece'), qtyIn = $<HTMLInputElement>('#p-qty');
+  const custom = $<HTMLFieldSetElement>('.custom'), wIn = $<HTMLInputElement>('#p-w'), hIn = $<HTMLInputElement>('#p-h'), procSel = $<HTMLSelectElement>('#p-proc');
+  const svg = $<SVGSVGElement>('#p-board'), result = $<HTMLElement>('#p-result'), minis = $<HTMLElement>('#p-minis');
+  const bedName = $<HTMLElement>('#p-bedname'), cta = $<HTMLAnchorElement>('#p-cta');
+  const nf = new Intl.NumberFormat('es-MX');
+  const cm = (mm: number) => nf.format(Math.round(mm) / 10);
+  let firstRender = true;
+
+  function currentPiece(): Piece {
+    if (pieceSel.value !== 'otra') return PIECES[pieceSel.value];
+    const w = Math.max(10, (parseFloat(wIn.value) || 1) * 10), h = Math.max(10, (parseFloat(hIn.value) || 1) * 10);
+    return { w, h, shape: 'rect', proc: procSel.value as Proc, plural: 'piezas', label: `de ${cm(w)} × ${cm(h)} cm` };
+  }
+
+  function fit(W: number, H: number, w: number, h: number) {
+    const n = (U: number, s: number) => Math.max(0, Math.floor((U - 2 * MARGIN + GAP) / (s + GAP)));
+    const a = { cols: n(W, w), rows: n(H, h), w, h };
+    const b = { cols: n(W, h), rows: n(H, w), w: h, h: w };
+    return a.cols * a.rows >= b.cols * b.rows ? a : b;
+  }
+
+  function el(tag: string, attrs: Record<string, string | number>) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, String(attrs[k]));
+    return e;
+  }
+
+  function drawPiece(g: SVGGElement, shape: Shape, x: number, y: number, w: number, h: number, delay: string | null) {
+    const parts: SVGElement[] = [];
+    const short = Math.min(w, h), long = Math.max(w, h), horiz = w >= h;
+    if (shape === 'circle') {
+      parts.push(el('ellipse', { cx: x + w / 2, cy: y + h / 2, rx: w / 2, ry: h / 2, class: 'p cut' }));
+      parts.push(el('ellipse', { cx: x + w / 2, cy: y + h / 2, rx: w * 0.3, ry: h * 0.3, class: 'p eng' }));
+    } else {
+      const r = shape === 'tag' ? short * 0.22 : Math.min(3, short * 0.05);
+      parts.push(el('rect', { x, y, width: w, height: h, rx: r, class: 'p cut' }));
+      if (shape === 'tag') {
+        const hr = short * 0.12, off = short * 0.32;
+        parts.push(el('circle', { cx: horiz ? x + off : x + w / 2, cy: horiz ? y + h / 2 : y + off, r: hr, class: 'p cut' }));
+        const s = off + hr + short * 0.18, e = long - short * 0.22;
+        parts.push(el('line', horiz
+          ? { x1: x + s, y1: y + h / 2, x2: x + e, y2: y + h / 2, class: 'p eng' }
+          : { x1: x + w / 2, y1: y + s, x2: x + w / 2, y2: y + e, class: 'p eng' }));
+      } else {
+        const mx = w * 0.2, my = h * 0.5;
+        parts.push(el('line', { x1: x + mx, y1: y + my - h * 0.08, x2: x + w - mx, y2: y + my - h * 0.08, class: 'p eng' }));
+        parts.push(el('line', { x1: x + mx * 1.6, y1: y + my + h * 0.1, x2: x + w - mx * 1.6, y2: y + my + h * 0.1, class: 'p eng' }));
+      }
+    }
+    for (const p of parts) {
+      p.setAttribute('pathLength', '1');
+      if (delay) (p as SVGElement).style.setProperty('--d', delay);
+      g.appendChild(p);
+    }
+  }
+
+  function render() {
+    const piece = currentPiece();
+    const bed = BEDS[piece.proc];
+    const qty = Math.max(1, Math.min(50000, parseInt(qtyIn.value) || 1));
+    const f = fit(bed.W, bed.H, piece.w, piece.h);
+    const per = f.cols * f.rows;
+
+    svg.setAttribute('viewBox', `0 0 ${bed.W} ${bed.H}`);
+    svg.replaceChildren();
+    bedName.textContent = bed.name;
+    const style = el('style', {});
+    style.textContent = `.p{fill:none;vector-effect:non-scaling-stroke;stroke-width:1.25}.cut{stroke:#ff0000}.eng{stroke:#0000ff}`;
+    svg.appendChild(style);
+
+    const g = el('g', {}) as SVGGElement;
+    const shown = Math.min(qty, per);
+    const animate = firstRender && shown <= 400 && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (animate) g.classList.add('cutting');
+    // Centra el acomodo dentro del tablero
+    const usedW = f.cols * f.w + (f.cols - 1) * GAP, usedH = f.rows * f.h + (f.rows - 1) * GAP;
+    const ox = (bed.W - usedW) / 2, oy = (bed.H - usedH) / 2;
+    for (let i = 0; i < shown; i++) {
+      const r = Math.floor(i / f.cols), c = i % f.cols;
+      const delay = animate ? `${((i / Math.max(1, shown - 1)) * 1.1).toFixed(3)}s` : null;
+      drawPiece(g, piece.shape, ox + c * (f.w + GAP), oy + r * (f.h + GAP), f.w, f.h, delay);
+    }
+    svg.appendChild(g);
+    firstRender = false;
+
+    const name = `${nf.format(qty)} ${qty === 1 ? piece.plural.replace(/s(?= |$)/, '') : piece.plural}`;
+    let msg: string;
+    minis.replaceChildren();
+    if (per === 0) {
+      result.innerHTML = piece.proc === 'laser'
+        ? `Esa medida no cabe en un tablero de 130 × 90 cm. La podemos armar en módulos: escríbenos y lo vemos.`
+        : `Esa medida no cabe en la cama de impresión de 33 × 32 cm. La podemos imprimir en partes: escríbenos y lo vemos.`;
+      msg = `Hola, quiero cotizar ${name} ${piece.label}. Es una pieza grande; ¿se puede hacer en partes?`;
+    } else {
+      const n = Math.ceil(qty / per);
+      const unit = n === 1 ? bed.one : bed.many;
+      result.innerHTML = `Caben <b>${nf.format(per)}</b> por ${bed.per}. Tus ${name} salen de <b>${nf.format(n)} ${unit}</b>.`;
+      msg = `Hola, quiero cotizar ${name} ${piece.label}. Según su calculadora caben ${nf.format(per)} por ${bed.per}, así que serían ${nf.format(n)} ${unit}.`;
+      if (n > 1) {
+        const show = Math.min(n, 24), wpx = Math.round(26 * bed.W / bed.H);
+        for (let i = 0; i < show; i++) {
+          const s = document.createElement('span');
+          s.style.width = `${wpx}px`;
+          const fill = i < n - 1 ? 1 : (qty - per * (n - 1)) / per;
+          const bar = document.createElement('i');
+          bar.style.width = `${Math.round(fill * 100)}%`;
+          s.appendChild(bar);
+          minis.appendChild(s);
+        }
+        if (n > show) { const em = document.createElement('em'); em.textContent = `y ${nf.format(n - show)} más`; minis.appendChild(em); }
+      }
+    }
+    cta.href = `https://wa.me/${root.dataset.wa}?text=${encodeURIComponent(msg)}`;
+  }
+
+  pieceSel.addEventListener('change', () => { custom.hidden = pieceSel.value !== 'otra'; render(); });
+  [qtyIn, wIn, hIn].forEach((i) => i.addEventListener('input', render));
+  procSel.addEventListener('change', render);
+  render();
+</script>

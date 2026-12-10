@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Planner from '../components/Planner.astro';
+import Work from '../components/Work.astro';
+import Capabilities from '../components/Capabilities.astro';
+import Steps from '../components/Steps.astro';
+import { contact, waLink } from '../data/site';
+---
+<Base
+  title="Lumo Cancún: corte láser e impresión 3D por lote"
+  description="Taller de corte láser e impresión 3D en Cancún. Lotes de decenas a miles de piezas iguales para hoteles, restaurantes, marcas, souvenirs y eventos. Cotiza por WhatsApp."
+>
+  <Header />
+  <main id="inicio">
+    <section class="hero wrap">
+      <div class="intro">
+        <h1>La misma pieza, cientos de veces.</h1>
+        <p class="lede">Lumo es un taller de corte láser e impresión 3D en Cancún. Hacemos lotes de decenas a miles de piezas iguales para hoteles, restaurantes, marcas, tiendas de souvenirs y eventos.</p>
+        <p class="ask">Elige una pieza y la cantidad para ver cómo queda tu lote en el tablero.</p>
+      </div>
+      <Planner />
+    </section>
+
+    <Work />
+    <Capabilities />
+    <Steps />
+
+    <section class="closer">
+      <div class="wrap">
+        <h2>Mándanos la pieza, la medida y cuántas necesitas.</h2>
+        <p>Te contestamos por WhatsApp con el precio por pieza. {contact.hours}.</p>
+        <a class="btn" href={waLink('Hola, quiero cotizar un lote.')} target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot wrap">
+    <p><strong>Lumo Cancún</strong>, taller de fabricación digital en Cancún, Quintana Roo.</p>
+    <ul>
+      <li><a href={waLink()}>WhatsApp {contact.whatsappLabel}</a></li>
+      <li><a href={contact.maps}>Cómo llegar</a></li>
+      <li><a href={contact.instagram}>Instagram</a></li>
+      <li><a href={contact.facebook}>Facebook</a></li>
+    </ul>
+    <p class="quiet">{contact.hours}. Envíos a todo México por DHL y Estafeta. Facturamos (CFDI).</p>
+  </footer>
+</Base>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 32px clamp(32px, 5vw, 72px);
+    padding-block: clamp(32px, 5vw, 64px) clamp(56px, 8vw, 96px);
+    align-items: start;
+  }
+  .intro { padding-top: 8px; }
+  h1 { max-width: 7.5em; }
+  .lede { margin-top: 28px; max-width: 30em; }
+  .ask { margin-top: 20px; color: var(--ink-2); max-width: 30em; }
+
+  .closer { background: var(--ink); color: var(--paper); padding-block: clamp(80px, 11vw, 150px); }
+  .closer h2 { max-width: 13em; }
+  .closer p { margin: 24px 0 32px; max-width: 32em; color: #d8d8d8; }
+  .closer .btn { background: var(--paper); color: var(--ink); }
+  .closer .btn:hover { background: var(--birch); }
+
+  .foot { padding-block: 48px; display: grid; gap: 14px; font-size: var(--s-0); }
+  .foot ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 24px; }
+
+  @media (max-width: 1000px) {
+    .hero { grid-template-columns: 1fr; }
+    h1 { max-width: 9em; }
+  }
+</style>

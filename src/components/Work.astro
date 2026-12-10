@@ -1,0 +1,52 @@
+---
+import { works } from '../data/site';
+---
+<section id="trabajos" class="work wrap">
+  <h2>Lotes que ya entregamos</h2>
+  <div class="grid">
+    {works.map((w, i) => (
+      <figure class={`w w${i}`}>
+        <img src={w.src} alt={w.alt} width={w.w} height={w.h} loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
+        <figcaption><strong>{w.who}.</strong> {w.what}</figcaption>
+      </figure>
+    ))}
+  </div>
+</section>
+
+<style>
+  .work { padding-block: clamp(72px, 10vw, 140px); }
+  h2 { margin-bottom: 40px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 40px 24px;
+    align-items: start;
+  }
+  figure { margin: 0; }
+  img { width: 100%; height: auto; object-fit: cover; background: var(--birch); }
+  figcaption { margin-top: 12px; font-size: var(--s-0); line-height: 1.45; color: var(--ink-2); max-width: 36em; }
+  figcaption strong { color: var(--ink); font-weight: 700; }
+
+  /* Composición de catálogo: tamaños distintos según lo que cuenta cada foto */
+  .w0 { grid-column: 1 / span 7; grid-row: span 2; }
+  .w0 img { aspect-ratio: 4 / 5; }
+  .w1 { grid-column: 8 / span 5; }
+  .w1 img { aspect-ratio: 4 / 3; }
+  .w2 { grid-column: 8 / span 3; }
+  .w2 img { aspect-ratio: 3 / 4; }
+  .w3 { grid-column: 1 / span 8; }
+  .w3 img { aspect-ratio: 16 / 9; }
+  .w4 { grid-column: 9 / span 4; }
+  .w4 img { aspect-ratio: 3 / 4; }
+  .w5 { grid-column: 1 / span 4; }
+  .w5 img { aspect-ratio: 3 / 4; }
+  .w6 { grid-column: 5 / span 8; }
+  .w6 img { aspect-ratio: 16 / 10; }
+
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: 1fr 1fr; gap: 32px 16px; }
+    .grid figure { grid-column: auto; grid-row: auto; }
+    .w0, .w3, .w6 { grid-column: 1 / -1; }
+    .w0 img { aspect-ratio: 4 / 3; }
+  }
+</style>

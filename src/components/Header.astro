@@ -1,0 +1,26 @@
+---
+import { logo, waLink } from '../data/site';
+---
+<header class="top wrap">
+  <a class="brand" href="#inicio" aria-label="Lumo Cancún, inicio">
+    <img src={logo} alt="" width="40" height="24" />
+    <span>Lumo Cancún</span>
+  </a>
+  <nav aria-label="Secciones">
+    <a href="#trabajos">Trabajos</a>
+    <a href="#que-hacemos">Qué hacemos</a>
+    <a href="#como-pedir">Cómo pedir</a>
+    <a href="#preguntas">Preguntas</a>
+  </nav>
+  <a class="btn" href={waLink()} target="_blank" rel="noopener">WhatsApp</a>
+</header>
+
+<style>
+  .top { display: flex; align-items: center; gap: 32px; padding-block: 18px; }
+  .brand { white-space: nowrap; display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; font-weight: 700; }
+  .brand img { width: 40px; height: auto; }
+  nav { display: flex; gap: 28px; margin-left: auto; }
+  nav a { color: var(--ink); text-decoration: none; white-space: nowrap; }
+  nav a:hover { text-decoration: underline; }
+  @media (max-width: 960px) { nav { display: none; } .top .btn { margin-left: auto; } }
+</style>

@@ -1,0 +1,28 @@
+---
+import '../styles/global.css';
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+const base = import.meta.env.BASE_URL;
+// Muestra una nota de que es una propuesta. Para el sitio oficial: CONCEPT=false al construir.
+const concept = (import.meta.env.CONCEPT ?? process.env.CONCEPT ?? 'true') !== 'false';
+---
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={`${base.replace(/\/$/, '')}/favicon.svg`} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@600;800&family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
+    {concept && <meta name="robots" content="noindex" />}
+  </head>
+  <body>
+    {concept && (
+      <p class="concept">Propuesta de rediseño para Lumo Cancún. El sitio oficial es <a href="https://lumocancun.com">lumocancun.com</a>.</p>
+    )}
+    <slot />
+  </body>
+</html>

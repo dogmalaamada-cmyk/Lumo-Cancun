@@ -1,0 +1,73 @@
+---
+import { souvenirPhoto } from '../data/site';
+---
+<section id="que-hacemos" class="caps">
+  <div class="wrap">
+    <h2>Qué hacemos</h2>
+
+    <div class="procs">
+      <div>
+        <h3>Corte y grabado láser</h3>
+        <dl>
+          <dt>Cortamos</dt><dd>Acrílico, MDF, triplay, cuero y papel</dd>
+          <dt>Grabamos</dt><dd>Esos mismos materiales, además de vidrio, mármol, cerámica y metal</dd>
+          <dt>Tamaño máximo</dt><dd>130 × 90 cm en una pieza; lo más grande se arma en módulos</dd>
+          <dt>Se usa para</dt><dd>Señalética, posavasos, placas, cajas, etiquetas, llaveros</dd>
+        </dl>
+      </div>
+      <div>
+        <h3>Impresión 3D</h3>
+        <dl>
+          <dt>Tecnología</dt><dd>FDM, en uno o varios colores</dd>
+          <dt>Tamaño máximo</dt><dd>33 × 32 × 32.5 cm por pieza</dd>
+          <dt>Acabados</dt><dd>Multicolor, dorado, tornasol y piezas articuladas</dd>
+          <dt>Se usa para</dt><dd>Llaveros, trofeos, figuras, refacciones y prototipos</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="who">
+      <h3>Lo que más nos piden</h3>
+      <ul>
+        <li><strong>Hoteles y restaurantes:</strong> posavasos, llaveros de habitación, señalética y amenidades con su marca, con reposición.</li>
+        <li><strong>Marcas y empresas:</strong> regalos corporativos, dijes, placas y exhibidores con logo, por cientos.</li>
+        <li><strong>Eventos y bodas:</strong> recuerdos, números de mesa, cajas y señalética para cientos de invitados, con nombres si hace falta.</li>
+        <li><strong>Tiendas de souvenirs:</strong> nuestra propia línea de recuerdos de Cancún, por mayoreo.</li>
+      </ul>
+    </div>
+
+    <div class="souv">
+      <img src={souvenirPhoto.src} alt={souvenirPhoto.alt} width="1200" height="1600" loading="lazy" decoding="async" />
+      <div>
+        <h3>Souvenirs de Cancún por mayoreo</h3>
+        <p>Tenemos llaveros y recuerdos de Cancún ya diseñados. Los fabricamos por lote para tiendas, hoteles y revendedores, así que puedes surtir tu exhibidor sin diseñar nada.</p>
+        <a class="btn btn-line" href="https://wa.me/529981888048?text=Hola%2C%20quiero%20ver%20el%20cat%C3%A1logo%20de%20souvenirs%20de%20Canc%C3%BAn%20por%20mayoreo." target="_blank" rel="noopener">Pedir el catálogo de souvenirs</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .caps { background: var(--birch); padding-block: clamp(72px, 10vw, 140px); }
+  h2 { margin-bottom: 48px; }
+  h3 { font-size: var(--s-2); font-weight: 700; margin-bottom: 18px; }
+  .procs { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+  dl { display: grid; grid-template-columns: 9.5em 1fr; border-top: 1.5px solid var(--ink); }
+  dt, dd { padding: 14px 0; border-bottom: 1px solid rgba(0,0,0,.22); }
+  dt { font-weight: 500; }
+  dd { margin: 0; }
+
+  .who { margin-top: 80px; max-width: 46em; }
+  .who ul { padding-left: 1.1em; display: grid; gap: 12px; }
+  .who li::marker { color: var(--ink); }
+
+  .souv { margin-top: 80px; display: grid; grid-template-columns: 5fr 7fr; gap: 48px; align-items: center; }
+  .souv img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .souv p { max-width: 32em; margin-bottom: 24px; }
+
+  @media (max-width: 860px) {
+    .procs, .souv { grid-template-columns: 1fr; gap: 40px; }
+    dl { grid-template-columns: 8em 1fr; }
+    .souv img { aspect-ratio: 4 / 3; }
+  }
+</style>
